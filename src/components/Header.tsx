@@ -54,13 +54,14 @@ export default function Header() {
               ランキング
             </Link>
 
+            <Link href="/post" className="btn-primary btn-sm">
+              投稿
+            </Link>
+
             {loading ? (
-              <div className="w-16 h-8 bg-gray-100 rounded animate-pulse" />
+              <div className="w-8 h-8 bg-gray-100 rounded animate-pulse" />
             ) : user ? (
               <div className="flex items-center gap-1 sm:gap-2">
-                <Link href="/post" className="btn-primary btn-sm">
-                  投稿
-                </Link>
                 <NotificationBell userId={user.id} />
                 <div className="relative">
                   <button
@@ -95,14 +96,9 @@ export default function Header() {
                 </div>
               </div>
             ) : (
-              <div className="flex items-center gap-1 sm:gap-2">
-                <Link href="/login" className="btn-ghost btn-sm">
-                  ログイン
-                </Link>
-                <Link href="/signup" className="btn-primary btn-sm">
-                  登録
-                </Link>
-              </div>
+              <Link href="/login" className="btn-ghost btn-sm">
+                ログイン
+              </Link>
             )}
           </nav>
         </div>

@@ -40,7 +40,7 @@ export default function TitleCard({ title, currentUserId, initialLiked = false, 
     day: "numeric",
   });
 
-  const isOwner = currentUserId === title.user_id;
+  const isOwner = currentUserId && title.user_id && currentUserId === title.user_id;
 
   const handleDelete = async () => {
     if (!confirm("この投稿を削除しますか？")) return;
@@ -83,7 +83,9 @@ export default function TitleCard({ title, currentUserId, initialLiked = false, 
             <span className={`genre-badge ${genreClass}`}>
               {title.genre}
             </span>
-            {title.profiles && (
+            {title.is_anonymous ? (
+              <span className="text-gray-400">匿名</span>
+            ) : title.profiles && (
               <Link
                 href={`/user/${title.user_id}`}
                 className="text-gray-500 hover:text-blue-600 transition-colors"

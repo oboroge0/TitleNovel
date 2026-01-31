@@ -16,9 +16,10 @@ export type Profile = {
 
 export type Title = {
   id: string
-  user_id: string
+  user_id: string | null
   title: string
   genre: string
+  is_anonymous: boolean
   created_at: string
   profiles?: Profile
   like_count?: number

@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --text-main: #111827;
+  --text-sub: #6b7280;
+  --text-muted: #9ca3af;
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --border: #e5e7eb;
+  --border-light: #f3f4f6;
+}
+
+body {
+  color: var(--text-main);
+  background: var(--bg-main);
+  min-height: 100vh;
+  font-feature-settings: "palt";
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center
+           bg-blue-600 hover:bg-blue-700 active:bg-blue-800
+           text-white font-medium
+           py-2.5 px-5 rounded-lg
+           transition-colors duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center
+           bg-white hover:bg-gray-50 active:bg-gray-100
+           text-gray-700 font-medium
+           py-2.5 px-5 rounded-lg
+           border border-gray-300
+           transition-colors duration-150;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center
+           text-gray-600 hover:text-gray-900 hover:bg-gray-100 active:bg-gray-200
+           font-medium py-2 px-3 rounded-lg
+           transition-colors duration-150;
+  }
+
+  .btn-sm {
+    @apply py-1.5 px-3 text-sm;
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-2.5
+           bg-white border border-gray-300 rounded-lg
+           text-base
+           focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500
+           transition-all duration-150
+           placeholder:text-gray-400;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 p-4;
+  }
+
+  .page-container {
+    @apply container mx-auto px-4 py-6 max-w-2xl;
+  }
+
+  .page-title {
+    @apply text-xl font-bold text-gray-900;
+  }
+
+  .section-title {
+    @apply text-base font-semibold text-gray-900;
+  }
+
+  .link {
+    @apply text-blue-600 hover:text-blue-700 hover:underline;
+  }
+
+  .empty-state {
+    @apply text-center py-12 text-gray-500;
+  }
+
+  .loading-state {
+    @apply text-center py-8 text-gray-400;
+  }
+
+  .error-box {
+    @apply bg-red-50 text-red-700 px-4 py-3 rounded-lg text-sm;
+  }
+
+  .genre-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  }
+}

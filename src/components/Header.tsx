@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
+import NotificationBell from "./NotificationBell";
 
 export default function Header() {
   const [user, setUser] = useState<User | null>(null);
@@ -60,6 +61,7 @@ export default function Header() {
                 <Link href="/post" className="btn-primary btn-sm">
                   投稿
                 </Link>
+                <NotificationBell userId={user.id} />
                 <div className="relative">
                   <button
                     onClick={() => setMenuOpen(!menuOpen)}

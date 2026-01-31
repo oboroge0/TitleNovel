@@ -67,7 +67,6 @@ export default function AuthForm({ mode }: Props) {
         <div>
           <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-1.5">
             ユーザー名
-            <span className="text-gray-400 font-normal ml-1">(任意)</span>
           </label>
           <input
             id="username"
@@ -77,6 +76,7 @@ export default function AuthForm({ mode }: Props) {
             className="input-field"
             placeholder="your_name"
             autoComplete="username"
+            required
           />
         </div>
       )}

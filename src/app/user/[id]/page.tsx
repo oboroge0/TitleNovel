@@ -14,6 +14,12 @@ export default function UserPage() {
   const [likedIds, setLikedIds] = useState<Set<string>>(new Set());
   const [currentUserId, setCurrentUserId] = useState<string | undefined>();
   const [loading, setLoading] = useState(true);
+
+  const [editing, setEditing] = useState(false);
+  const [editUsername, setEditUsername] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+
   const supabase = createClient();
 
   useEffect(() => {
@@ -48,6 +54,50 @@ export default function UserPage() {
     fetchData();
   }, [userId]);
 
+  const handleEdit = () => {
+    setEditUsername(profile?.username || "");
+    setError("");
+    setEditing(true);
+  };
+
+  const handleSave = async () => {
+    const trimmed = editUsername.trim();
+    if (!trimmed) {
+      setError("ユーザー名を入力してください");
+      return;
+    }
+
+    setSaving(true);
+    setError("");
+
+    try {
+      const { error: updateError } = await supabase
+        .from("profiles")
+        .update({ username: trimmed })
+        .eq("id", userId);
+
+      if (updateError) {
+        if (updateError.code === "23505") {
+          setError("このユーザー名は既に使われています");
+        } else {
+          throw updateError;
+        }
+        return;
+      }
+
+      setProfile((prev) => prev ? { ...prev, username: trimmed } : null);
+      setEditing(false);
+    } catch (err: any) {
+      setError(err.message || "保存に失敗しました");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = (id: string) => {
+    setTitles((prev) => prev.filter((t) => t.id !== id));
+  };
+
   if (loading) {
     return (
       <div className="loading-state">
@@ -64,6 +114,7 @@ export default function UserPage() {
     );
   }
 
+  const isOwner = currentUserId === userId;
   const totalLikes = titles.reduce((sum, t) => sum + (t.like_count || 0), 0);
   const initial = profile.username?.[0]?.toUpperCase() || "?";
 
@@ -74,7 +125,7 @@ export default function UserPage() {
           <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-lg font-bold flex-shrink-0">
             {initial}
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 flex-1">
             <h1 className="text-lg font-bold text-gray-900 truncate">
               {profile.username}
             </h1>
@@ -83,8 +134,58 @@ export default function UserPage() {
               <span>{totalLikes} いいね</span>
             </div>
           </div>
+          {isOwner && (
+            <button
+              onClick={handleEdit}
+              className="btn-secondary btn-sm"
+            >
+              編集
+            </button>
+          )}
         </div>
       </div>
+
+      {editing && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+          <div className="bg-white rounded-xl w-full max-w-sm p-5">
+            <h2 className="text-lg font-bold text-gray-900 mb-4">プロフィール編集</h2>
+
+            {error && <div className="error-box mb-4">{error}</div>}
+
+            <div className="mb-4">
+              <label htmlFor="username" className="block text-sm font-medium text-gray-700 mb-1.5">
+                ユーザー名
+              </label>
+              <input
+                id="username"
+                type="text"
+                value={editUsername}
+                onChange={(e) => setEditUsername(e.target.value)}
+                className="input-field"
+                placeholder="ユーザー名"
+                autoFocus
+              />
+            </div>
+
+            <div className="flex gap-2">
+              <button
+                onClick={() => setEditing(false)}
+                className="btn-secondary flex-1"
+                disabled={saving}
+              >
+                キャンセル
+              </button>
+              <button
+                onClick={handleSave}
+                className="btn-primary flex-1"
+                disabled={saving}
+              >
+                {saving ? "保存中..." : "保存"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <h2 className="section-title mb-3">投稿タイトル</h2>
 
@@ -100,6 +201,7 @@ export default function UserPage() {
               title={title}
               currentUserId={currentUserId}
               initialLiked={likedIds.has(title.id)}
+              onDelete={handleDelete}
             />
           ))}
         </div>
